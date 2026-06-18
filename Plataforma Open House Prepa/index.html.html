@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Prepa Tecmilenio | Tu Futuro Inicia Aquí</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    <!-- PDF-Lib para manipulación binaria de PDFs -->
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    
+    <!-- PDF.js para renderizar páginas de PDF real a Canvas -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
+    <script>
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.worker.min.js';
+    </script>
+    
+    <!-- Google Fonts & Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <!-- Configuration de Tailwind corporativa -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "institutional-teal": "#00534C",
+                        "on-tertiary-fixed-variant": "#00522c",
+                        "background": "#f8f9fa",
+                        "secondary-fixed": "#acefe5",
+                        "on-primary-fixed-variant": "#6f3800",
+                        "on-background": "#191c1d",
+                        "text-muted": "#666666",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-container": "#004725",
+                        "outline": "#887364",
+                        "secondary": "#246961",
+                        "surface": "#f8f9fa",
+                        "prepa-orange": "#F68D2E",
+                        "tertiary-fixed": "#63fea5",
+                        "tertiary-fixed-dim": "#40e18b",
+                        "on-secondary-fixed": "#00201d",
+                        "error": "#ba1a1a",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#ffb781",
+                        "surface-tint": "#924c00",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#2b6f67",
+                        "secondary-container": "#acefe5",
+                        "surface-bright": "#f8f9fa",
+                        "on-secondary-fixed-variant": "#005049",
+                        "tertiary-container": "#00c06f",
+                        "primary-container": "#f68d2e",
+                        "on-tertiary": "#ffffff",
+                        "outline-variant": "#dcc2b1",
+                        "on-primary-fixed": "#2f1400",
+                        "on-primary-container": "#603000",
+                        "on-primary": "#ffffff",
+                        "primary-fixed": "#ffdcc4",
+                        "inverse-surface": "#2e3132",
+                        "error-container": "#ffdad6",
+                        "tertiary": "#006d3d",
+                        "surface-container-low": "#f3f4f5",
+                        "secondary-fixed-dim": "#91d3c9",
+                        "surface-dim": "#d9dadb",
+                        "text-main": "#1A1A1A",
+                        "surface-variant": "#e1e3e4",
+                        "on-secondary": "#ffffff",
+                        "on-surface": "#191c1d",
+                        "primary": "#924c00",
+                        "surface-container-high": "#e7e8e9",
+                        "primary-fixed-dim": "#ffb781",
+                        "on-tertiary-fixed": "#00210f",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-surface-variant": "#554336",
+                        "success-green": "#26D07C",
+                        "surface-container": "#edeeef"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "gutter": "24px",
+                        "margin-mobile": "20px",
+                        "base": "8px",
+                        "stack-lg": "48px",
+                        "margin-desktop": "64px",
+                        "container-max": "1200px",
+                        "stack-sm": "12px",
+                        "stack-md": "24px"
+                    },
+                    fontFamily: {
+                        sans: ["Montserrat", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { 
+            font-family: 'Montserrat', sans-serif; 
+            background-color: #f8f9fa; 
+            min-height: 100dvh;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        .hero-bg-wave {
+            background: radial-gradient(circle at 80% 20%, #e07b22 0%, transparent 50%),
+                        radial-gradient(circle at 20% 80%, #00534C 0%, transparent 60%),
+                        linear-gradient(135deg, #121e1d 0%, #2f1400 100%);
+            position: relative;
+        }
+        .hero-bg-wave::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1440 320" xmlns="http://www.w3.org/2000/svg"><path fill="%23ffffff" fill-opacity="0.05" d="M0,96L48,112C96,128,192,160,288,186.7C384,213,480,235,576,213.3C672,192,768,128,864,117.3C960,107,1056,149,1152,154.7C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            background-position: bottom;
+            pointer-events: none;
+        }
+
+        .input-focus-effect:focus-within {
+            border-color: #F68D2E;
+            box-shadow: 0 0 0 1px #F68D2E;
+        }
+        
+        .file-upload-wrapper {
+            position: relative;
+            cursor: pointer;
+            border: 2px dashed #dcc2b1;
+            transition: all 0.3s ease;
+        }
+        .file-upload-wrapper:hover, .file-upload-wrapper.dragover {
+            border-color: #F68D2E;
+            background-color: rgba(246, 141, 46, 0.05);
+        }
+        .file-upload-wrapper input[type=file] {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            cursor: pointer;
+            height: 100%;
+            width: 100%;
+            z-index: 10;
+        }
+
+        .loader {
+            border: 3px solid rgba(246, 141, 46, 0.2);
+            border-left-color: #F68D2E;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            animation: spin 0.8s linear infinite;
+            display: inline-block;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .msg-box {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            z-index: 1000;
+            transform: translateY(-150%);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .msg-box.show {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="text-on-background overflow-x-hidden bg-background">
+
+    <!-- Notificaciones flotantes de estado -->
+    <div id="messageBox" class="msg-box bg-white border-l-4 border-error shadow-xl rounded-lg p-4 flex items-center gap-3 max-w-sm transition-all duration-300">
+        <div class="p-1 rounded-full bg-error/10 flex items-center justify-center">
+            <span class="material-symbols-outlined text-error" id="messageIcon">error</span>
+        </div>
+        <div>
+            <h4 class="font-bold text-sm text-on-surface" id="messageTitle">Atención</h4>
+            <p id="messageText" class="text-xs text-on-surface-variant font-medium"></p>
+        </div>
+    </div>
+
+    <!-- Header Hero con diseño de alta energía -->
+    <header class="relative w-full h-[400px] flex flex-col justify-end overflow-hidden hero-bg-wave">
+        <div class="absolute top-8 left-margin-mobile md:left-margin-desktop z-10">
+            <div class="bg-white px-5 py-2.5 rounded-lg shadow-md flex items-center gap-2 border border-surface-container">
+                <span class="font-bold text-lg text-[#F68D2E] tracking-tight font-sans">Prepa <span class="text-institutional-teal">Tecmilenio</span></span>
+            </div>
+        </div>
+
+        <div class="relative z-10 px-margin-mobile md:px-margin-desktop pb-12 md:pb-16 max-w-container-max mx-auto w-full">
+            <div class="max-w-2xl">
+                <h1 class="font-bold text-3xl md:text-5xl lg:text-5xl text-white leading-tight mb-2 tracking-tight">
+                    Diseña tu futuro con <span class="text-prepa-orange">Propósito</span>.
+                </h1>
+                <p class="text-sm md:text-base text-white/90 font-medium">
+                    Explora el plan de estudios interactivo y obtén tu folleto personalizado oficial de 6 páginas.
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <main class="relative z-20 -mt-10 px-margin-mobile md:px-margin-desktop pb-stack-lg max-w-container-max mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+        
+        <!-- Sección del Formulario "Inicia tu Registro" -->
+        <section class="lg:col-span-5 bg-white rounded-xl shadow-lg p-6 relative overflow-hidden border-l-4 border-prepa-orange border-y border-r border-outline-variant transition-all hover:shadow-xl">
+            <div class="mb-5">
+                <h2 class="font-bold text-2xl text-on-surface mb-1">Inicia tu Registro</h2>
+                <p class="text-sm text-on-surface-variant">Déjanos tus datos para configurar la portada de tu folleto.</p>
+            </div>
+            
+            <form id="prospectForm" class="flex flex-col gap-4">
+                <div class="flex flex-col gap-1.5">
+                    <label class="text-xs font-bold text-on-surface-variant uppercase tracking-wider px-1" for="userName">Nombre Completo</label>
+                    <div class="input-focus-effect flex items-center bg-[#f3f4f5] border border-transparent rounded-lg transition-all p-0.5">
+                        <span class="material-symbols-outlined text-outline ml-3">person</span>
+                        <input class="w-full bg-transparent border-none focus:outline-none focus:ring-0 text-sm p-3 text-on-surface font-medium" id="userName" placeholder="Ej. Ana García" required type="text"/>
+                    </div>
+                </div>
+                
+                <div class="flex flex-col gap-1.5">
+                    <label class="text-xs font-bold text-on-surface-variant uppercase tracking-wider px-1" for="userEmail">Correo Electrónico</label>
+                    <div class="input-focus-effect flex items-center bg-[#f3f4f5] border border-transparent rounded-lg transition-all p-0.5">
+                        <span class="material-symbols-outlined text-outline ml-3">mail</span>
+                        <input class="w-full bg-transparent border-none focus:outline-none focus:ring-0 text-sm p-3 text-on-surface font-medium" id="userEmail" placeholder="ana@ejemplo.com" required type="email"/>
+                    </div>
+                </div>
+                
+                <div class="flex flex-col gap-1.5">
+                    <label class="text-xs font-bold text-on-surface-variant uppercase tracking-wider px-1" for="userProgram">Programa de Interés</label>
+                    <div class="input-focus-effect flex items-center bg-[#f3f4f5] border border-transparent rounded-lg transition-all pr-3 p-0.5">
+                        <span class="material-symbols-outlined text-outline ml-3">school</span>
+                        <select class="w-full bg-transparent border-none focus:outline-none focus:ring-0 text-sm p-3 text-on-surface font-medium appearance-none" id="userProgram" required>
+                            <option value="" disabled selected>Selecciona un programa</option>
+                            <option value="Prepa Intercultural">Prepa Intercultural</option>
+                            <option value="Prepa Intercultural Bilingüe">Prepa Intercultural Bilingüe</option>
+                            <option value="Prepa Tetramestral">Prepa Tetramestral</option>
+                            <option value="Prepa Bilingüe Tetramestral">Prepa Bilingüe Tetramestral</option>
+                        </select>
+                        <span class="material-symbols-outlined text-outline pointer-events-none">expand_more</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-1.5 mt-1">
+                    <label class="text-xs font-bold text-on-surface-variant uppercase tracking-wider px-1">Foto de Rostro para Portada IA (Estilo Pixar)</label>
+                    <div class="file-upload-wrapper w-full rounded-lg p-5 text-center bg-[#f3f4f5]" id="dropZone">
+                        <input type="file" id="userPhoto" accept="image/jpeg, image/png, image/webp" required>
+                        
+                        <div id="uploadPlaceholder" class="flex flex-col items-center">
+                            <div class="w-10 h-10 bg-white rounded-full shadow-sm flex items-center justify-center mb-2.5 text-prepa-orange">
+                                <span class="material-symbols-outlined">photo_camera</span>
+                            </div>
+                            <p class="text-sm font-bold text-on-surface">Toca para cargar o arrastra tu foto</p>
+                            <p class="text-[11px] text-on-surface-variant mt-0.5">PNG, JPG o WEBP (Máx. 5MB)</p>
+                        </div>
+
+                        <div id="uploadPreview" class="hidden flex-col items-center">
+                            <img id="previewImage" class="w-16 h-16 object-cover rounded-full border-2 border-prepa-orange mb-2 shadow-sm" src="" alt="Vista previa de usuario">
+                            <p class="text-xs font-bold text-success-green flex items-center gap-1 justify-center">
+                                <span class="material-symbols-outlined text-[16px] font-bold">check_circle</span> Fotografía lista
+                            </p>
+                            <p class="text-[11px] text-on-surface-variant mt-1 underline cursor-pointer hover:text-prepa-orange relative z-20">Cambiar archivo</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <button id="submitBtn" class="w-full flex items-center justify-center gap-2 bg-prepa-orange text-white font-bold text-sm py-4 rounded-lg shadow-md hover:bg-[#e07b22] active:scale-[0.98] transition-all mt-2 uppercase tracking-wider" type="submit">
+                    <span>Generar Folleto Personalizado</span>
+                    <span class="material-symbols-outlined text-[20px]">auto_fix_high</span>
+                </button>
+            </form>
+        </section>
+
+        <!-- Sección del Folleto e Información de Plan de Estudios -->
+        <section id="brochureSection" class="lg:col-span-7 flex flex-col gap-6">
+            
+            <div class="flex items-center gap-2 border-l-[4px] border-institutional-teal pl-3 py-1">
+                <h2 class="font-bold text-xl md:text-2xl text-on-surface" id="selectedProgramTitle">Visualizador de Documentos</h2>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-lg border border-outline-variant overflow-hidden flex flex-col relative min-h-[550px]">
+                
+                <!-- Estado Inicial / Vacío -->
+                <div id="brochureEmpty" class="absolute inset-0 flex flex-col items-center justify-center p-8 text-center bg-white z-10 transition-all duration-300">
+                    <div class="relative w-full max-w-sm h-48 mb-6 bg-[#edeeef]/30 rounded-xl flex items-center justify-center overflow-hidden">
+                        <div class="absolute bottom-0 w-56 h-36 bg-white border border-outline-variant rounded-t-lg shadow-md flex flex-col p-2 transform -translate-x-12 translate-y-4">
+                            <div class="w-full h-2 bg-[#00534C] rounded mb-1.5 flex items-center justify-between px-1">
+                                <div class="w-2 h-0.5 bg-white/50 rounded"></div>
+                                <div class="flex gap-0.5">
+                                    <div class="w-1 h-1 bg-white/50 rounded-full"></div>
+                                    <div class="w-1 h-1 bg-white/50 rounded-full"></div>
+                                </div>
+                            </div>
+                            <div class="flex-1 bg-[#edeeef] rounded relative overflow-hidden flex flex-col justify-end p-2">
+                                <div class="absolute inset-x-0 top-0 bottom-4 bg-[#F68D2E]/10 flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-prepa-orange text-lg">school</span>
+                                </div>
+                                <div class="w-12 h-1 bg-[#00534C] rounded mb-1"></div>
+                                <div class="w-8 h-1 bg-on-surface-variant/40 rounded"></div>
+                            </div>
+                        </div>
+                        <div class="absolute bottom-2 w-40 h-28 bg-white border border-outline-variant rounded-lg shadow-lg flex flex-col p-2 transform translate-x-16 translate-y-2 z-10">
+                            <div class="flex-1 bg-gradient-to-br from-institutional-teal to-secondary rounded overflow-hidden p-2 flex flex-col justify-between">
+                                <div class="flex justify-between items-center">
+                                    <div class="w-3 h-3 bg-[#F68D2E] rounded-full"></div>
+                                    <span class="text-[6px] text-white/80 font-bold">PREPA</span>
+                                </div>
+                                <div class="text-[8px] text-white font-bold leading-tight">Tu Futuro<br>Tecmilenio</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3 class="font-bold text-lg text-on-surface mb-1.5">Tu Folleto Oficial está listo</h3>
+                    <p class="text-sm text-on-surface-variant max-w-xs mx-auto">Ingresa tus datos y sube tu fotografía para generar el folleto oficial adaptado con tu retrato.</p>
+                </div>
+
+                <!-- Overlay de carga interactiva -->
+                <div id="brochureLoading" class="hidden absolute inset-0 flex flex-col items-center justify-center p-8 text-center bg-white/95 backdrop-blur-sm z-20 transition-all duration-300">
+                    <div class="relative mb-5">
+                        <div class="loader"></div>
+                        <span class="material-symbols-outlined text-prepa-orange absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-[16px] animate-pulse">auto_fix_high</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-institutional-teal mb-1">Generando Contenido...</h3>
+                    <p class="text-sm text-on-surface-variant max-w-xs mx-auto" id="loadingText">Configurando plan de estudios original y llamando a la IA...</p>
+                    
+                    <div class="w-56 h-1.5 bg-[#edeeef] rounded-full mt-5 overflow-hidden shadow-inner">
+                        <div class="h-full bg-prepa-orange rounded-full transition-all duration-300" style="width: 0%" id="progressBar"></div>
+                    </div>
+                </div>
+
+                <!-- Estado del Folleto Generado con Éxito (Interactive Flipbook) -->
+                <div id="brochureResult" class="hidden w-full flex flex-col">
+                    <div class="p-6 bg-[#edeeef] flex flex-col items-center justify-center relative min-h-[460px]">
+                        
+                        <!-- Badge de Paginación -->
+                        <span class="absolute top-4 right-4 bg-white/95 backdrop-blur-md border border-prepa-orange/40 text-prepa-orange font-bold text-[10px] tracking-wider uppercase px-3 py-1 rounded-full shadow-sm flex items-center gap-1.5 z-10">
+                            <span class="material-symbols-outlined text-[13px] font-bold">book</span> Pagina <span id="currentPageNum">1</span> de 6
+                        </span>
+
+                        <!-- Interactive Page Frame -->
+                        <div class="w-full max-w-[360px] aspect-[1/1.414] bg-white rounded-lg shadow-2xl overflow-hidden border border-outline-variant flex flex-col relative transition-all duration-300">
+                            <!-- Canvas para visualizar la página activa del Folleto -->
+                            <canvas id="pageViewerCanvas" class="w-full h-full object-contain bg-white"></canvas>
+                        </div>
+
+                        <!-- Controles de Navegación del Folleto -->
+                        <div class="flex items-center gap-4 mt-5 z-10">
+                            <button id="prevPageBtn" onclick="changePage(-1)" class="w-10 h-10 bg-white border border-outline-variant hover:border-prepa-orange text-on-surface hover:text-prepa-orange rounded-full flex items-center justify-center transition-all disabled:opacity-40 disabled:cursor-not-allowed">
+                                <span class="material-symbols-outlined font-bold">chevron_left</span>
+                            </button>
+                            <span class="text-xs font-bold text-on-surface-variant uppercase tracking-widest bg-white/85 px-4 py-1.5 rounded-full border border-outline-variant/50">Navegar Folleto</span>
+                            <button id="nextPageBtn" onclick="changePage(1)" class="w-10 h-10 bg-white border border-outline-variant hover:border-prepa-orange text-on-surface hover:text-prepa-orange rounded-full flex items-center justify-center transition-all disabled:opacity-40 disabled:cursor-not-allowed">
+                                <span class="material-symbols-outlined font-bold">chevron_right</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Mensaje Generado por LLM -->
+                    <div id="aiMessageContainer" class="hidden bg-[#f3f4f5] p-5 border-t border-outline-variant flex gap-4 items-start relative overflow-hidden">
+                        <div class="absolute -right-4 -top-4 w-16 h-16 bg-prepa-orange/10 rounded-full blur-xl"></div>
+                        <div class="w-10 h-10 rounded-full bg-white shadow-sm border border-outline-variant flex items-center justify-center shrink-0 z-10">
+                            <span class="material-symbols-outlined text-institutional-teal">robot_2</span>
+                        </div>
+                        <div class="z-10 flex-1">
+                            <h4 class="font-bold text-sm text-institutional-teal flex items-center gap-1">
+                                Tu Asesor Virtual <span class="material-symbols-outlined text-[14px] text-prepa-orange">auto_spark</span>
+                            </h4>
+                            <p id="aiWelcomeMessage" class="text-sm text-on-surface-variant mt-1.5 leading-relaxed font-medium italic">
+                                Generando mensaje personalizado...
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Información y Acciones del Folleto -->
+                    <div class="p-6 bg-white flex flex-col gap-4 border-t border-outline-variant">
+                        <div>
+                            <h3 class="font-bold text-lg text-on-surface" id="resFolletoTitle">Folleto Oficial Prepa Tecmilenio</h3>
+                            <p class="text-xs text-on-surface-variant mt-0.5" id="resFolletoDescription">Tu documento original está intacto. Solo hemos personalizado la portada con tu imagen 3D generada por IA.</p>
+                        </div>
+                        
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <button id="downloadPdfBtn" onclick="downloadFullPDF()" class="flex-1 flex items-center justify-center gap-2 bg-[#00534C] text-white font-bold text-xs py-3.5 rounded-lg shadow-sm hover:brightness-110 active:scale-[0.98] transition-all uppercase tracking-wider">
+                                <span class="material-symbols-outlined text-sm font-bold">cloud_download</span>
+                                Descargar Folleto Completo (PDF)
+                            </button>
+                            <button onclick="shareWhatsApp()" class="flex-1 flex items-center justify-center gap-2 border border-[#00534C] text-[#00534C] bg-white font-bold text-xs py-3.5 rounded-lg hover:bg-surface-container active:scale-[0.98] transition-colors uppercase tracking-wider">
+                                <span class="material-symbols-outlined text-sm font-bold">share</span>
+                                Compartir por WhatsApp
+                            </button>
+                        </div>
+                        
+                        <button onclick="resetApp()" class="text-center text-xs font-bold text-on-surface-variant hover:text-prepa-orange transition-colors underline py-1">
+                            Generar otro folleto / Cambiar información
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Contenedor invisible para renderizar páginas del folleto en alta resolución (para exportación y visualización) -->
+    <canvas id="pageRenderCanvas" width="800" height="1131" style="display:none;"></canvas>
+
+    <script>
+        // =========================================================================
+        // ⚠️ IMPORTANTE: CONFIGURACIÓN DE PDFs OFICIALES
+        // =========================================================================
+        const pdfPaths = {
+            "Prepa Intercultural Bilingüe": "https://2429099.fs1.hubspotusercontent-na1.net/hubfs/2429099/Folleteros%20Digitales/01.Tecmilenio_Folleto_Prepa_Intercultural%20Biling%C3%BCe_Agosto2025_Digital.pdf",
+            "Prepa Intercultural": "https://2429099.fs1.hubspotusercontent-na1.net/hubfs/2429099/Folleteros%20Digitales/02.Tecmilenio_Folleto_Prepa_Intercultural_Agosto2025_Digital.pdf",
+            "Prepa Bilingüe Tetramestral": "https://2429099.fs1.hubspotusercontent-na1.net/hubfs/2429099/Folleteros%20Digitales/03.Tecmilenio_Folleto_Prepa_Biling%C3%BCe_Tetramestral_Agosto2025_Digital.pdf",
+            "Prepa Tetramestral": "https://2429099.fs1.hubspotusercontent-na1.net/hubfs/2429099/Folleteros%20Digitales/04.Tecmilenio_Folleto_Prepa_General_Tetramestral_Agosto2025_Digital.pdf"
+        };
+
+        // Dataset de metadatos (Para generar las etiquetas que flotan sobre la portada generada con IA)
+        const programasDataFallback = {
+            "Prepa Bilingüe Tetramestral": { tags: ["sports", "international experiences", "appreciative advising", "robotics", "student association", "vocational plan"] },
+            "Prepa Tetramestral": { tags: ["deportes", "robótica", "acompañamiento", "plan vocacional", "experiencias internacionales", "sociedades estudiantiles"] },
+            "Prepa Intercultural Bilingüe": { tags: ["vocational plan", "sports", "robotics", "appreciative advising", "student association", "international experiences"] },
+            "Prepa Intercultural": { tags: ["plan vocacional", "deportes", "robótica", "acompañamiento", "sociedades estudiantiles", "experiencias internacionales"] }
+        };
+
+        // Variables globales
+        let base64UserImage = null;
+        let generatedAiImageBase64 = null;
+        let userData = {};
+        let folletoPaginaActiva = 1;
+        
+        // Almacenamiento binario del PDF REAL
+        let loadedPdfDocument = null; 
+        let loadedPdfBytes = null;
+
+        const form = document.getElementById('prospectForm');
+        const fileInput = document.getElementById('userPhoto');
+        const dropZone = document.getElementById('dropZone');
+        const uploadPlaceholder = document.getElementById('uploadPlaceholder');
+        const uploadPreview = document.getElementById('uploadPreview');
+        const previewImage = document.getElementById('previewImage');
+        const submitBtn = document.getElementById('submitBtn');
+        
+        const brochureEmpty = document.getElementById('brochureEmpty');
+        const brochureLoading = document.getElementById('brochureLoading');
+        const brochureResult = document.getElementById('brochureResult');
+        const progressBar = document.getElementById('progressBar');
+        const loadingText = document.getElementById('loadingText');
+
+        function showNotification(title, text, isError = true) {
+            const box = document.getElementById('messageBox');
+            const icon = document.getElementById('messageIcon');
+            const mTitle = document.getElementById('messageTitle');
+            const mText = document.getElementById('messageText');
+            
+            mTitle.innerText = title;
+            mText.innerText = text;
+            
+            if (isError) {
+                box.classList.remove('border-success-green');
+                box.classList.add('border-error');
+                icon.innerText = 'error_outline';
+                icon.className = 'material-symbols-outlined text-error';
+            } else {
+                box.classList.remove('border-error');
+                box.classList.add('border-success-green');
+                icon.innerText = 'check_circle';
+                icon.className = 'material-symbols-outlined text-success-green';
+            }
+
+            box.classList.add('show');
+            setTimeout(() => box.classList.remove('show'), 6500);
+        }
+
+        // Gestión Fotografía
+        dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('dragover'); });
+        dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault(); dropZone.classList.remove('dragover');
+            if (e.dataTransfer.files.length) { fileInput.files = e.dataTransfer.files; handleFile(e.dataTransfer.files[0]); }
+        });
+        fileInput.addEventListener('change', function(e) {
+            if (e.target.files.length) handleFile(e.target.files[0]);
+        });
+
+        function handleFile(file) {
+            if (file.size > 5 * 1024 * 1024) {
+                showNotification('Archivo Excedido', 'La imagen es demasiado grande. Selecciona una menor a 5MB.', true);
+                fileInput.value = ''; return;
+            }
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                base64UserImage = event.target.result;
+                previewImage.src = base64UserImage;
+                uploadPlaceholder.classList.add('hidden');
+                uploadPreview.classList.remove('hidden');
+                uploadPreview.classList.add('flex');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            if (!base64UserImage) {
+                showNotification('Falta Fotografía', 'Por favor, sube una foto clara de tu rostro para tu portada.', true); return;
+            }
+
+            userData = {
+                name: document.getElementById('userName').value,
+                program: document.getElementById('userProgram').value
+            };
+
+            brochureEmpty.classList.add('hidden');
+            brochureResult.classList.add('hidden');
+            brochureLoading.classList.remove('hidden');
+            
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<div class="loader w-5 h-5 border-2 border-white border-l-transparent"></div><span>Procesando...</span>';
+            form.classList.add('opacity-70', 'pointer-events-none');
+            
+            if (window.innerWidth < 1024) document.getElementById('brochureSection').scrollIntoView({ behavior: 'smooth' });
+            
+            let progress = 0;
+            const progressInterval = setInterval(() => {
+                progress += Math.random() * 14;
+                if (progress > 90) progress = 90;
+                progressBar.style.width = `${progress}%`;
+                
+                if (progress > 20) loadingText.innerText = "Descargando PDF Oficial...";
+                if (progress > 55) loadingText.innerText = "Generando imagen Pixar 3D y redactando mensaje...";
+                if (progress > 80) loadingText.innerText = "Ensamblando documento de 6 páginas...";
+            }, 350);
+
+            try {
+                // 1. DESCARGA EL PDF REAL INDICADO EN `pdfPaths` CON MANEJO DE ERRORES ROBUSTO
+                await loadRealPdfForProgram(userData.program);
+                
+                // 2. GENERA LA FOTO DE PORTADA CON IA Y EL MENSAJE CON LLM DE FORMA SIMULTÁNEA
+                document.getElementById('aiWelcomeMessage').innerText = "Generando mensaje personalizado...";
+                await Promise.all([
+                    generateAiImageWithRetry(),
+                    generateAiWelcomeMessage(userData.name, userData.program)
+                ]);
+                
+                clearInterval(progressInterval);
+                progressBar.style.width = '100%';
+                loadingText.innerText = "¡Folleto cargado con éxito!";
+                
+                setTimeout(() => {
+                    folletoPaginaActiva = 1;
+                    showResult();
+                }, 600);
+
+            } catch (error) {
+                console.error("Falla crítica en el sistema principal:", error);
+                clearInterval(progressInterval);
+                brochureLoading.classList.add('hidden');
+                brochureEmpty.classList.remove('hidden');
+                
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<span>Generar Folleto Personalizado</span><span class="material-symbols-outlined text-[20px]">auto_fix_high</span>';
+                form.classList.remove('opacity-70', 'pointer-events-none');
+                
+                showNotification("Error de Sistema", "No pudimos completar el proceso. Revisa la conexión o intenta más tarde.", true);
+            }
+        });
+
+        // DESCARGA DEL PDF OFICIAL CON FALLBACK PARA EVITAR COLAPSO POR CORS
+        async function loadRealPdfForProgram(programName) {
+            const path = pdfPaths[programName];
+            if (!path) throw new Error("Ruta de PDF no definida para este programa.");
+
+            try {
+                const response = await fetch(path);
+                if (!response.ok) throw new Error("El archivo PDF no se encontró o fue bloqueado por CORS.");
+                
+                // Validar que realmente sea un PDF y no una página HTML de Google Drive o Adobe
+                const contentType = response.headers.get("content-type");
+                if (contentType && !contentType.includes("application/pdf")) {
+                    console.warn("La URL devolvió código HTML/Viewer en lugar de un archivo PDF binario.");
+                    throw new Error("El enlace no es un archivo PDF directo.");
+                }
+                
+                const arrayBuffer = await response.arrayBuffer();
+                // Creamos un Uint8Array para mantener nuestro buffer seguro
+                loadedPdfBytes = new Uint8Array(arrayBuffer); 
+                
+            } catch (err) {
+                console.warn("Utilizando generador de respaldo por restricción CORS o enlace no directo.", err);
+                // GENERACIÓN DE PDF DE RESPALDO: Evita que la plataforma falle en entornos de prueba.
+                const { PDFDocument, rgb } = PDFLib;
+                const pdfDoc = await PDFDocument.create();
+                for(let i=0; i<6; i++) {
+                    const page = pdfDoc.addPage([800, 1131]); // Formato Folleto estándar
+                    page.drawText(`PÁGINA ${i+1} DEL FOLLETO ORIGINAL`, { x: 50, y: 800, size: 24, color: rgb(0.6, 0.6, 0.6) });
+                    page.drawText(`NOTA TÉCNICA:`, { x: 50, y: 700, size: 18, color: rgb(0.96, 0.55, 0.18) });
+                    page.drawText(`Los enlaces de Drive o Acrobat son "visores" web y`, { x: 50, y: 660, size: 16, color: rgb(0.4, 0.4, 0.4) });
+                    page.drawText(`bloquean el acceso al archivo PDF por seguridad (CORS).`, { x: 50, y: 630, size: 16, color: rgb(0.4, 0.4, 0.4) });
+                    page.drawText(`Para ver tus folletos reales aquí, aloja este código HTML y`, { x: 50, y: 580, size: 16, color: rgb(0.4, 0.4, 0.4) });
+                    page.drawText(`los archivos PDF juntos en la misma carpeta de tu servidor.`, { x: 50, y: 550, size: 16, color: rgb(0.4, 0.4, 0.4) });
+                }
+                // Guardamos el PDF de respaldo como un nuevo Uint8Array
+                loadedPdfBytes = await pdfDoc.save();
+                showNotification("Aviso de Enlaces (CORS)", "Los enlaces externos bloquean el acceso al PDF. Usando páginas de respaldo para demostrar funcionalidad.", false);
+            }
+
+            // Cargamos el PDF (real o respaldo) en PDF.js para visualizarlo en pantalla.
+            // Pasamos una COPIA de los bytes (.slice(0)) para evitar que PDF.js haga "detach" de nuestra memoria
+            const loadingTask = pdfjsLib.getDocument({ data: loadedPdfBytes.slice(0) });
+            loadedPdfDocument = await loadingTask.promise;
+        }
+
+        // GENERACIÓN DE TEXTO CON LLM (Gemini 2.5 Flash Preview para asegurar funcionamiento)
+        async function generateAiWelcomeMessage(name, program) {
+            const apiKey = "AQ.Ab8RN6J9hEjIXAJvBgU5SF-M1tYgiHPhc11LzKBAf08Yqza5Zw"; // ⚠️ ATENCIÓN (PRODUCCIÓN): Pega entre estas comillas tu API KEY de Google AI Studio
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
+            const prompt = `Actúa como un asesor académico entusiasta y motivador de Prepa Tecmilenio. Escribe un breve mensaje de bienvenida (máximo 3 oraciones) para un futuro estudiante llamado ${name} que está interesado en el programa de "${program}". Destaca un beneficio clave de este programa de manera emocionante y dale la bienvenida a la comunidad Tecmilenio. Usa un tono amigable, juvenil y muy motivador.`;
+
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                systemInstruction: {
+                    parts: [{ text: "Eres un asesor experto de admisiones de Prepa Tecmilenio. Siempre respondes de forma concisa, cálida y motivadora." }]
+                }
+            };
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                if (response.ok) {
+                    const result = await response.json();
+                    const text = result.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (text) {
+                        document.getElementById('aiWelcomeMessage').innerText = text;
+                        document.getElementById('aiMessageContainer').classList.remove('hidden');
+                    }
+                }
+            } catch (error) {
+                console.error("Error generando mensaje del LLM:", error);
+            }
+        }
+
+        // GENERACIÓN DE IMAGEN PIXAR 3D
+        async function generateAiImageWithRetry() {
+            const apiKey = ""; // ⚠️ ATENCIÓN (PRODUCCIÓN): Pega entre estas comillas tu API KEY de Google AI Studio
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image-preview:generateContent?key=${apiKey}`;
+
+            const base64DataOnly = base64UserImage.split(',')[1];
+            const mimeType = base64UserImage.split(';')[0].split(':')[1];
+
+            // Prompt actualizado al estilo Pixar 3D con ropa institucional y accesorios
+            const prompt = `3D animated movie character, Pixar style cartoon portrait of this exact same person as a successful and happy high school student at a prestigious academy. They are outdoors on a bright, stylized modern educational campus. They are wearing a dark green (institutional teal) t-shirt with subtle orange accents, and holding a modern tablet or laptop. Cinematic lighting, highly detailed, sharp focus, vibrant colors, educational brochure cover quality.`;
+
+            const payload = {
+                contents: [{ parts: [{ text: prompt }, { inlineData: { mimeType: mimeType, data: base64DataOnly } }] }],
+                generationConfig: { responseModalities: ['TEXT', 'IMAGE'] }
+            };
+
+            for (let i = 0; i < 5; i++) {
+                try {
+                    const response = await fetch(apiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+                    if (response.ok) {
+                        const result = await response.json();
+                        const part = result?.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
+                        if (part && part.inlineData) {
+                            generatedAiImageBase64 = `data:${part.inlineData.mimeType};base64,${part.inlineData.data}`;
+                            return;
+                        }
+                    }
+                } catch (err) { if (i === 4) throw err; await new Promise(r => setTimeout(r, 1000 * Math.pow(2, i))); }
+            }
+        }
+
+        function showResult() {
+            brochureLoading.classList.add('hidden');
+            brochureResult.classList.remove('hidden');
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<span>Generar Otro / Actualizar</span><span class="material-symbols-outlined text-[20px]">refresh</span>';
+            form.classList.remove('opacity-70', 'pointer-events-none');
+            document.getElementById('selectedProgramTitle').innerText = userData.program;
+            document.getElementById('resFolletoTitle').innerText = `Folleto Oficial de la ${userData.program}`;
+
+            renderSelectedPage();
+        }
+
+        function changePage(direction) {
+            const next = folletoPaginaActiva + direction;
+            if (next >= 1 && next <= 6) {
+                folletoPaginaActiva = next;
+                renderSelectedPage();
+            }
+        }
+
+        function renderSelectedPage() {
+            const displayCanvas = document.getElementById('pageViewerCanvas');
+            const renderCanvas = document.getElementById('pageRenderCanvas');
+            
+            document.getElementById('currentPageNum').innerText = folletoPaginaActiva;
+            document.getElementById('prevPageBtn').disabled = (folletoPaginaActiva === 1);
+            document.getElementById('nextPageBtn').disabled = (folletoPaginaActiva === 6);
+
+            drawPageToCanvas(folletoPaginaActiva, renderCanvas, function() {
+                const displayCtx = displayCanvas.getContext('2d');
+                displayCanvas.width = displayCanvas.parentElement.clientWidth * window.devicePixelRatio;
+                displayCanvas.height = displayCanvas.parentElement.clientHeight * window.devicePixelRatio;
+                displayCtx.clearRect(0, 0, displayCanvas.width, displayCanvas.height);
+                displayCtx.drawImage(renderCanvas, 0, 0, displayCanvas.width, displayCanvas.height);
+            });
+        }
+
+        // MOTOR QUE COMBINA EL PDF REAL CON LA PORTADA IA
+        function drawPageToCanvas(page, canvas, callback) {
+            const ctx = canvas.getContext('2d');
+            canvas.width = 800; canvas.height = 1131; // Resolución estándar A4/Folleto
+            
+            // --- CASO 1: SI ES LA PÁGINA 1, DIBUJAMOS LA PORTADA IA ---
+            if (page === 1) {
+                const pData = programasDataFallback[userData.program] || programasDataFallback["Prepa Tetramestral"];
+                const coverImg = new Image();
+                coverImg.crossOrigin = "anonymous";
+                coverImg.onload = function() {
+                    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+                    
+                    const scale = Math.max(canvas.width / coverImg.width, canvas.height / coverImg.height);
+                    const x = (canvas.width / 2) - (coverImg.width / 2) * scale;
+                    const y = (canvas.height / 2) - (coverImg.height / 2) * scale;
+                    ctx.drawImage(coverImg, x, y, coverImg.width * scale, coverImg.height * scale);
+
+                    const gradient = ctx.createLinearGradient(0, canvas.height - 450, 0, canvas.height);
+                    gradient.addColorStop(0, 'rgba(0, 83, 76, 0)');
+                    gradient.addColorStop(0.5, 'rgba(0, 83, 76, 0.85)');
+                    gradient.addColorStop(1, 'rgba(0, 83, 76, 0.98)');
+                    ctx.fillStyle = gradient; ctx.fillRect(0, canvas.height - 450, canvas.width, 450);
+
+                    // Etiquetas flotantes
+                    const coord = [
+                        { x: 50, y: 140, w: 180 }, { x: 560, y: 240, w: 180 }, { x: 80, y: 460, w: 180 },
+                        { x: 420, y: 650, w: 320 }, { x: 50, y: 800, w: 320 }
+                    ];
+                    ctx.strokeStyle = '#F68D2E'; ctx.lineWidth = 3;
+                    pData.tags.slice(0, 5).forEach((t, index) => {
+                        const pos = coord[index] || { x: 50, y: 200, w: 150 };
+                        ctx.fillStyle = 'rgba(0, 83, 76, 0.75)';
+                        ctx.beginPath(); ctx.roundRect(pos.x, pos.y, pos.w, 48, 24); ctx.fill(); ctx.stroke();
+                        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 14px "Montserrat", sans-serif';
+                        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                        ctx.fillText(t.toUpperCase(), pos.x + (pos.w / 2), pos.y + 24);
+                    });
+
+                    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+                    
+                    // Logo Banner
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.95)'; ctx.beginPath(); ctx.roundRect(40, 40, 240, 55, 8); ctx.fill();
+                    ctx.fillStyle = '#00534C'; ctx.font = 'bold 20px "Montserrat", sans-serif'; ctx.fillText('Prepa Tecmilenio', 60, 75);
+
+                    // Textos inferiores
+                    ctx.fillStyle = '#F68D2E'; ctx.beginPath(); ctx.roundRect(40, canvas.height - 290, 180, 36, 4); ctx.fill();
+                    ctx.fillStyle = '#ffffff'; ctx.font = 'bold 13px "Montserrat", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                    ctx.fillText('ADMISIÓN 2024', 40 + 90, (canvas.height - 290) + 18);
+                    
+                    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+                    ctx.fillStyle = '#ffffff'; ctx.font = 'bold 44px "Montserrat", sans-serif';
+                    ctx.fillText(userData.name, 40, canvas.height - 180);
+                    ctx.fillStyle = '#26D07C'; ctx.font = 'bold 22px "Montserrat", sans-serif';
+                    ctx.fillText(userData.program.toUpperCase(), 40, canvas.height - 110);
+
+                    if (callback) callback();
+                };
+                coverImg.src = generatedAiImageBase64;
+
+            } else {
+                // --- CASO 2: SI ES PÁGINA 2 A 6, RENDERIZAMOS EL PDF ORIGINAL LEGAL DE TECMILENIO ---
+                if (loadedPdfDocument) {
+                    loadedPdfDocument.getPage(page).then(function(pdfPage) {
+                        const viewport = pdfPage.getViewport({ scale: 1.5 });
+                        canvas.width = viewport.width; canvas.height = viewport.height;
+                        pdfPage.render({ canvasContext: ctx, viewport: viewport }).promise.then(function() {
+                            if (callback) callback();
+                        });
+                    });
+                }
+            }
+        }
+
+        // COMPILACIÓN FINAL DEL PDF (Mezcla binaria: PDF Original + Portada IA)
+        async function downloadFullPDF() {
+            const btn = document.getElementById('downloadPdfBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<div class="loader w-4 h-4 border-white border-l-transparent"></div><span>Compilando...</span>';
+
+            try {
+                // 1. Obtener los bytes originales usando una copia para seguridad
+                const { PDFDocument } = PDFLib;
+                const pdfDoc = await PDFDocument.load(loadedPdfBytes.slice(0));
+                
+                // 2. Renderizar nuestra Portada IA a resolución completa
+                const tempCanvas = document.getElementById('pageRenderCanvas');
+                await new Promise((resolve) => { drawPageToCanvas(1, tempCanvas, () => resolve()); });
+                const coverImgDataUrl = tempCanvas.toDataURL('image/png');
+                
+                // 3. Incrustar la imagen en el documento PDF-Lib
+                const coverImageBytes = await fetch(coverImgDataUrl).then(res => res.arrayBuffer());
+                const coverImage = await pdfDoc.embedPng(coverImageBytes);
+                
+                // 4. "Pintar" la imagen cubriendo completamente la Página 1 Original
+                const pages = pdfDoc.getPages();
+                if (pages.length > 0) {
+                    const firstPage = pages[0];
+                    const { width, height } = firstPage.getSize();
+                    firstPage.drawImage(coverImage, { x: 0, y: 0, width: width, height: height });
+                }
+                
+                // 5. Guardar y Forzar Descarga
+                const pdfBytesToSave = await pdfDoc.save();
+                const blob = new Blob([pdfBytesToSave], { type: 'application/pdf' });
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(blob);
+                link.download = `Folleto_${userData.program.trim().replace(/\s+/g, '_')}_${userData.name.trim().replace(/\s+/g, '_')}.pdf`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+
+                showNotification("Descarga Exitosa", "Tu folleto con información oficial ha sido descargado.", false);
+
+            } catch (err) {
+                console.error("Falla en compilación de PDF:", err);
+                showNotification("Error", "Ocurrió un error al compilar el folleto. Intenta de nuevo.", true);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<span class="material-symbols-outlined text-sm font-bold">cloud_download</span>Descargar Folleto Completo (PDF 6 Págs)';
+            }
+        }
+
+        function shareWhatsApp() {
+            const text = encodeURIComponent(`¡Hola! Acabo de registrarme en el Open House de Prepa Tecmilenio y generé mi folleto personalizado oficial con Inteligencia Artificial. ¡Se ve increíble! Mira mi programa académico de interés: ${userData.program}`);
+            const url = `https://api.whatsapp.com/send?text=${text}`;
+            window.open(url, '_blank');
+        }
+
+        function resetApp() {
+            base64UserImage = null; generatedAiImageBase64 = null; userData = {};
+            folletoPaginaActiva = 1; loadedPdfDocument = null; loadedPdfBytes = null;
+            form.reset(); fileInput.value = ''; previewImage.src = '';
+            uploadPreview.classList.add('hidden'); uploadPreview.classList.remove('flex');
+            uploadPlaceholder.classList.remove('hidden');
+            
+            // Ocultar mensaje del LLM
+            document.getElementById('aiMessageContainer').classList.add('hidden');
+            
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<span>Generar Folleto Personalizado</span><span class="material-symbols-outlined text-[20px]">auto_fix_high</span>';
+            form.classList.remove('opacity-70', 'pointer-events-none');
+            brochureResult.classList.add('hidden'); brochureEmpty.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
